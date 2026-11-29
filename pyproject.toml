@@ -38,7 +38,7 @@ override-dependencies = ["pillow==13.0.0"]
 
 [dependency-groups]
 compliance = [
-    "cyclonedx-bom==8.0.1",
+    "cyclonedx-bom==9.0.0",
 ]
 dev = [
     "bandit>=1.9.4",

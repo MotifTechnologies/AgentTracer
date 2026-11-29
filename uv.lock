@@ -17,61 +17,6 @@ resolution-markers = [
 overrides = [{ name = "pillow", specifier = "==13.0.0" }]
 
 [[package]]
-name = "motif-agent-tracer"
-version = "1.0.1"
-source = { editable = "." }
-dependencies = [
-    { name = "click" },
-    { name = "datasets" },
-    { name = "jsonschema" },
-    { name = "mcp" },
-    { name = "python-dotenv" },
-    { name = "pyyaml" },
-    { name = "referencing" },
-    { name = "stirrup", extra = ["docker", "mcp"] },
-]
-
-[package.dev-dependencies]
-compliance = [
-    { name = "cyclonedx-bom" },
-]
-dev = [
-    { name = "bandit" },
-    { name = "license-expression" },
-    { name = "mypy" },
-    { name = "pip-audit" },
-    { name = "pip-licenses" },
-    { name = "pytest" },
-    { name = "python-pptx" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "click", specifier = ">=8.5.1" },
-    { name = "datasets", specifier = ">=5.2.0" },
-    { name = "jsonschema", specifier = ">=4.26.0,<5" },
-    { name = "mcp", specifier = ">=2.3.0,<3" },
-    { name = "python-dotenv", specifier = ">=1.2.4" },
-    { name = "pyyaml", specifier = ">=6.0.3" },
-    { name = "referencing", specifier = ">=0.37.0,<1" },
-    { name = "stirrup", extras = ["docker", "mcp"], specifier = "==0.2.1" },
-]
-
-[package.metadata.requires-dev]
-compliance = [{ name = "cyclonedx-bom", specifier = "==8.0.1" }]
-dev = [
-    { name = "bandit", specifier = ">=1.9.4" },
-    { name = "license-expression", specifier = "==30.4.4" },
-    { name = "mypy", specifier = ">=2.4.1" },
-    { name = "pip-audit", specifier = ">=2.10.1" },
-    { name = "pip-licenses", specifier = ">=5.5.5" },
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "python-pptx", specifier = ">=1.0.2" },
-    { name = "ruff", specifier = ">=0.17.5" },
-]
-
-[[package]]
 name = "annotated-types"
 version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1199,6 +1144,61 @@ wheels = [
 ]
 
 [[package]]
+name = "motif-agent-tracer"
+version = "1.0.1"
+source = { editable = "." }
+dependencies = [
+    { name = "click" },
+    { name = "datasets" },
+    { name = "jsonschema" },
+    { name = "mcp" },
+    { name = "python-dotenv" },
+    { name = "pyyaml" },
+    { name = "referencing" },
+    { name = "stirrup", extra = ["docker", "mcp"] },
+]
+
+[package.dev-dependencies]
+compliance = [
+    { name = "cyclonedx-bom" },
+]
+dev = [
+    { name = "bandit" },
+    { name = "license-expression" },
+    { name = "mypy" },
+    { name = "pip-audit" },
+    { name = "pip-licenses" },
+    { name = "pytest" },
+    { name = "python-pptx" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "click", specifier = ">=8.5.1" },
+    { name = "datasets", specifier = ">=5.2.0" },
+    { name = "jsonschema", specifier = ">=4.26.0,<5" },
+    { name = "mcp", specifier = ">=2.3.0,<3" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "pyyaml", specifier = ">=6.0.3" },
+    { name = "referencing", specifier = ">=0.37.0,<1" },
+    { name = "stirrup", extras = ["docker", "mcp"], specifier = "==0.2.2" },
+]
+
+[package.metadata.requires-dev]
+compliance = [{ name = "cyclonedx-bom", specifier = "==8.0.1" }]
+dev = [
+    { name = "bandit", specifier = ">=1.9.4" },
+    { name = "license-expression", specifier = "==30.4.4" },
+    { name = "mypy", specifier = ">=2.4.1" },
+    { name = "pip-audit", specifier = ">=2.10.1" },
+    { name = "pip-licenses", specifier = ">=5.5.5" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "python-pptx", specifier = ">=1.0.2" },
+    { name = "ruff", specifier = ">=0.17.5" },
+]
+
+[[package]]
 name = "moviepy"
 version = "2.2.1"
 source = { registry = "https://pypi.org/simple" }
@@ -2249,7 +2249,7 @@ wheels = [
 
 [[package]]
 name = "stirrup"
-version = "0.2.1"
+version = "0.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -2264,9 +2264,9 @@ dependencies = [
     { name = "tenacity" },
     { name = "trafilatura" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fb/94/6ce12d2e35bb54909b1f675143e931ea609afb596638deb3f60ac36b7ca7/stirrup-0.2.1.tar.gz", hash = "sha256:b9cf35ef54e96c460e44d975666dd6508835b2417350a3b7d0d4324252456086", size = 125965, upload-time = "2026-10-22T05:11:37.69Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7f/4a/03c03675b0844fe3d78d4b24361d22cbe700ee5ba8d1dc7d2ecbf6de0959/stirrup-0.2.2.tar.gz", hash = "sha256:2fb06e6f60776a636ff828d517a79464abf36682ca6345c513649948a0ae4776", size = 126711, upload-time = "2026-11-20T20:25:48.709Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1b/76/066a4c55f74d7e4304e78c45005c5ef8e7a2af724d8b6268d99fbaed9cc5/stirrup-0.2.1-py3-none-any.whl", hash = "sha256:7c48efb398b7dd44b20219747114e905dc7d676e128ca25ac78340bac23b0935", size = 146122, upload-time = "2026-10-22T05:11:36.599Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/3f/338b9e9a1119a809c6fcc3b7abfa9d6d564d109b5f2b44dd3da8cfc8d989/stirrup-0.2.2-py3-none-any.whl", hash = "sha256:c0efd43ab6bdf0e70dd7d96090d65798bd4a611367f727e7aac80c7bfe5c22b4", size = 146861, upload-time = "2026-11-20T20:25:47.406Z" },
 ]
 
 [package.optional-dependencies]

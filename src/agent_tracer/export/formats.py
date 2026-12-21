@@ -18,9 +18,15 @@ from typing import Any
 def records_to_hf_dataset(records: list[dict[str, Any]], output_dir: Path) -> int:
     from datasets import Dataset
 
-    dataset = Dataset.from_list(records)
+    if records:
+        dataset = Dataset.from_list(records)
+    else:
+        # With no rows, datasets infers no columns and writes no shards.
+        # load_from_disk needs at least one Arrow shard, even for an empty export.
+        columns = ("source", "extra", "category", "conversations", "tools")
+        dataset = Dataset.from_dict({name: [] for name in columns})
     output_dir.mkdir(parents=True, exist_ok=True)
-    dataset.save_to_disk(str(output_dir))
+    dataset.save_to_disk(str(output_dir), num_shards=None if records else 1)
     return len(dataset)
 
 

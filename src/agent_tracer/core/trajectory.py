@@ -89,12 +89,30 @@ class Trajectory:
             "result": self.result,
         }
 
-    def save(self, directory: Path) -> Path:
-        """Atomically write ``<task_id>[.s<n>].traj.json`` (temp file + rename)."""
-        directory.mkdir(parents=True, exist_ok=True)
+    def _save_path(self, directory: Path) -> Path:
+        """Reuse a filename only for another attempt of the same rollout."""
         safe_id = self.task_id.replace(os.sep, "_")
         suffix = f".s{self.sample_idx}" if self.sample_idx else ""
-        path = directory / f"{safe_id}{suffix}.traj.json"
+        stem = f"{safe_id}{suffix}"
+        path = directory / f"{stem}.traj.json"
+        # Different IDs can normalize to the same stem, or end in a sample
+        # suffix themselves. Check the envelope, including on a resumed run.
+        collision = 0
+        while path.exists():
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            if (saved["task_id"], saved.get("sample_idx", 0)) == (
+                self.task_id,
+                self.sample_idx,
+            ):
+                break
+            collision += 1
+            path = directory / f"{stem}.{collision}.traj.json"
+        return path
+
+    def save(self, directory: Path) -> Path:
+        """Atomically write one file per rollout (temp file + rename)."""
+        directory.mkdir(parents=True, exist_ok=True)
+        path = self._save_path(directory)
         tmp = path.with_suffix(".tmp")
         tmp.write_text(
             json.dumps(self.to_dict(), ensure_ascii=False, indent=2, default=str),

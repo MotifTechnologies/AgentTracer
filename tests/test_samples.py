@@ -1,6 +1,7 @@
 import json
 
 from agent_tracer.core.trajectory import Trajectory
+from agent_tracer.export.sharegpt import load_records
 
 
 class TestSampleIndexedTrajectories:
@@ -18,6 +19,29 @@ class TestSampleIndexedTrajectories:
     def test_sample_idx_is_recorded(self, tmp_path):
         path = Trajectory(task_id="t1", sample_idx=2).save(tmp_path)
         assert json.loads(path.read_text())["sample_idx"] == 2
+
+    def test_distinct_rollouts_survive_filename_collisions_and_retries(self, tmp_path):
+        # Separators become underscores, and a task ID can itself end in .s1.
+        ids = ("suite/q1", "suite_q1", "t", "t.s1")
+        rollouts = [(task_id, i) for task_id in ids for i in range(2)]
+        for attempt, pairs in [(1, rollouts), (2, reversed(rollouts))]:
+            for task_id, sample_idx in pairs:
+                trajectory = Trajectory(task_id, sample_idx)
+                trajectory.finish({"exit_status": "submitted", "attempt": attempt})
+                trajectory.save(tmp_path)
+
+        records, _, _ = load_records(tmp_path)
+        extras = [r["extra"] for r in records]
+        assert sorted((e["task"], e["sample_idx"]) for e in extras) == sorted(rollouts)
+        assert all(e["attempt"] == 2 for e in extras)
+
+    def test_legacy_file_without_sample_idx_belongs_to_sample_zero(self, tmp_path):
+        path = tmp_path / "x_y.traj.json"
+        path.write_text(json.dumps({"task_id": "x/y", "events": []}))
+        other = Trajectory("x_y").save(tmp_path)
+        assert other != path
+        assert json.loads(path.read_text())["task_id"] == "x/y"
+        assert Trajectory("x/y").save(tmp_path) == path
 
 
 class TestCheckpointKeyedOnSample:

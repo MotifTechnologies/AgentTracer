@@ -6,4 +6,9 @@
 # upstream pin moves — the weekly Security run prints the unfiltered report
 # so a fixed entry does not sit here forever.
 
-# No accepted exceptions as of 2026-10-24. Pillow is now locked to 13.0.0.
+# Pillow 13.0.0, reviewed 2026-12-22 (GHSA-rr9w-vmjp-9cg9).
+# ImageMath integer division or modulo by -1 can crash on a mode-I image.
+# No ImageMath calls were found in AgentTracer or its locked runtime dependencies.
+# Reassess if image processing changes. When 13.1.0 is available on PyPI,
+# update the Pillow override and PDF server lock, then remove this exception.
+CVE-2026-137940

@@ -65,7 +65,7 @@ jobs:
     permissions:
       id-token: write # trusted publishing; nothing else in this job needs a token
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/

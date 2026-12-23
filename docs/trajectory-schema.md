@@ -9,6 +9,12 @@ task finishes:
 <output.path>/trajectories/<task_id>[.s<sample_idx>].traj.json
 ```
 
+Sample zero omits the suffix. Path separators in task IDs become underscores.
+If another rollout already owns that filename (for example, `x/y` and `x_y`,
+or sample 1 of `t` and sample 0 of `t.s1`), the writer adds `.1`, `.2`, etc.
+before `.traj.json`. Read `task_id` and `sample_idx` from the file to identify
+the rollout. A missing `sample_idx` in an older file means zero.
+
 This document describes what `agent_tracer.core.trajectory` writes and
 `agent_tracer.recording.recorder` records. The exporters
 (`agent-tracer export`) consume nothing outside this schema.

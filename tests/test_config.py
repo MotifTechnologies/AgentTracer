@@ -114,6 +114,15 @@ model:
         config = load_config(self._write(tmp_path), ["runner.max_concurrency=3"])
         assert config.runner.max_concurrency == 3
 
+    @pytest.mark.parametrize(
+        "field", ["max_concurrency", "samples_per_task", "retry.max_attempts"]
+    )
+    @pytest.mark.parametrize("value", [0, -1])
+    def test_nonpositive_runner_counts_rejected(self, tmp_path, field, value):
+        with pytest.raises(ConfigError) as error:
+            load_config(self._write(tmp_path), [f"runner.{field}={value}"])
+        assert f"runner.{field}" in str(error.value)
+
     def test_unknown_dataset_name_rejected(self, tmp_path):
         """A misspelled dataset name must fail at config load, not later in
         get_dataset, and the error must name the supported datasets."""

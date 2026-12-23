@@ -205,16 +205,16 @@ class ToolsConfig(StrictModel):
 
 
 class RetryConfig(StrictModel):
-    max_attempts: int = 3
+    max_attempts: int = Field(default=3, ge=1)
     backoff_base: float = 2.0
 
 
 class RunnerConfig(StrictModel):
-    max_concurrency: int = 8
+    max_concurrency: int = Field(default=8, ge=1)
     # Rollouts per task. >1 is how best-of-N / rejection-sampled SFT data is
     # made: sample repeatedly, keep what passed. Each sample is a separate
     # trajectory, checkpointed independently.
-    samples_per_task: int = 1
+    samples_per_task: int = Field(default=1, ge=1)
     task_timeout: float = 1800.0
     retry: RetryConfig = Field(default_factory=RetryConfig)
     checkpoint: bool = True

@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ env.TAG }}
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.12.22"
       # A tag that disagrees with pyproject.toml would publish the wrong

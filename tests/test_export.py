@@ -1,3 +1,5 @@
+import pytest
+
 from agent_tracer.export.sharegpt import trajectory_to_record
 
 
@@ -104,7 +106,10 @@ class TestExportCli:
         assert "results/trajectories" in result.output
         assert not out.exists()
 
-    def test_all_trajectories_filtered_out_still_succeeds(self, tmp_path):
+    @pytest.mark.parametrize("export_format", ["sharegpt", "hf"])
+    def test_all_trajectories_filtered_out_still_succeeds(
+        self, tmp_path, export_format
+    ):
         import json
 
         from click.testing import CliRunner
@@ -114,12 +119,18 @@ class TestExportCli:
         error_traj = _traj()
         error_traj["result"]["exit_status"] = "error"
         (tmp_path / "run1.traj.json").write_text(json.dumps(error_traj))
-        out = tmp_path / "dataset.jsonl"
+        out = tmp_path / ("hf" if export_format == "hf" else "dataset.jsonl")
 
         result = CliRunner().invoke(
-            main, ["export", "-t", str(tmp_path), "-o", str(out)]
+            main, ["export", "-t", str(tmp_path), "-F", export_format, "-o", str(out)]
         )
 
         assert result.exit_code == 0
         assert "exported 0 records" in result.output
         assert out.exists()
+        if export_format == "hf":
+            from datasets import load_from_disk
+
+            dataset = load_from_disk(str(out))
+            assert dataset.num_rows == 0
+            assert dataset.column_names == list(trajectory_to_record(_traj()))

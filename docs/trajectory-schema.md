@@ -107,6 +107,8 @@ guessed.
   `warning`, `error`, and summarization events are **never** exported as
   conversation turns.
 - **HuggingFace Dataset** (`-F hf`): the ShareGPT records as an Arrow dataset.
+  If filtering removes every record, `datasets.load_from_disk` still returns
+  a dataset with zero rows and the same five top-level column names.
 - **GRPO JSONL** (`-F grpo`): the record split at the first assistant turn
   into `prompt` / `completion`, with `reward` from `evaluation` and
   `group_id = task_id` for grouping sibling samples.
